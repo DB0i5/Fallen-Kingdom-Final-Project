@@ -3,6 +3,7 @@ import story
 import storage
 player = None
 map_level = 0
+location = 0
 progress = 0
 def classPicker(name):
     while True:
@@ -51,8 +52,9 @@ def NewGame():
         print(f"Ahh... a {Player.ChClass} named {name}. How splendid!")
     print(f"Well, {name}, I shouldn't keep you long. You have quite the long journey ahead of you.")
     map_level = 0
+    location = 0
     progress = 0
-    return Player, map_level, progress
+    return Player, map_level, location, progress
     
 
 
@@ -92,9 +94,10 @@ def LoadGame():
     player.heal_mult = save_data["heal_mult"]
     map_level = save_data["map_location"]
     progress = save_data["progression"]
+    location = save_data.get("location", 0)
     story.decision_handler.spared_enemies = save_data["spared_enemies"]
     story.decision_handler.spared_bosses = save_data["spared_bosses"]
-    return player, map_level, progress
+    return player, map_level, location, progress
 
 
 def Instructions():
@@ -114,6 +117,60 @@ def DelSavFil():
     else:
         print("Deletion cancelled.")
 
+def map1_prog(location, progress):
+    paragraphs = story.Story[story.map1_keys[location]]
+
+    print("\n" + paragraphs[progress])
+    input("\nPress Enter to Continue...")
+
+    progress += 1
+
+    if progress >= len(paragraphs):
+        progress = 0
+        location += 1
+
+    return location, progress
+
+
+def map2_prog(location, progress):
+    paragraphs = story.Story[story.map2_keys[location]]
+
+    print("\n" + paragraphs[progress])
+    input("\nPress Enter to Continue...")
+
+    progress += 1
+
+    if progress >= len(paragraphs):
+        progress = 0
+        location += 1
+
+    return location, progress
+
+
+def map3_prog(location, progress):
+    paragraphs = story.Story[story.map3_keys[location]]
+
+    print("\n" + paragraphs[progress])
+    input("\nPress Enter to Continue...")
+
+    progress += 1
+
+    if progress >= len(paragraphs):
+        progress = 0
+        location += 1
+
+    return location, progress
+
+
+def boss_prog(progress):
+    paragraphs = story.Story["boss_p"]
+
+    print("\n" + paragraphs[progress])
+    input("\nPress Enter to Continue...")
+
+    progress += 1
+
+    return progress
 
 def Menu():
     while True:
@@ -140,14 +197,47 @@ def Menu():
             print("Invalid option, please pick a provided option.")
 
 
-player, map_level, progress = Menu()
+player, map_level, location, progress = Menu()
+storage.save(player, map_level, location, progress, story.decision_handler)
+storage.list_saves(player)
+
 if player is not None:
-    storage.save(player, map_level, progress, story.decision_handler)
     storage.list_saves(player)
-for ____ in range(0, 5, 1):
-    print()
-for paragraph in story.Story["prologue"]:
-    print(paragraph)
-    print()
-print(progress)
-# Future gameplay code goes here
+
+    if map_level == 0 and location == 0 and progress == 0:
+        for paragraph in story.Story["prologue"]:
+            print("\n" + paragraph)
+            input("\nPress Enter to Continue...")
+
+    while map_level < 4:
+
+        if map_level == 0:
+            location, progress = map1_prog(location, progress)
+
+            if location >= len(story.map1_keys):
+                map_level += 1
+                location = 0
+                progress = 0
+
+        elif map_level == 1:
+            location, progress = map2_prog(location, progress)
+
+            if location >= len(story.map2_keys):
+                map_level += 1
+                location = 0
+                progress = 0
+
+        elif map_level == 2:
+            location, progress = map3_prog(location, progress)
+
+            if location >= len(story.map3_keys):
+                map_level += 1
+                location = 0
+                progress = 0
+
+        elif map_level == 3:
+            if progress < len(story.Story["boss_p"]):
+                progress = boss_prog(progress)
+            else:
+                print("\nFinal boss encounter not implemented.")
+                break

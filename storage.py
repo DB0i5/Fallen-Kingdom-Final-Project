@@ -2,7 +2,7 @@ import models
 import story
 import json
 
-def save(player, map_location, progression, decisions):
+def save(player, map_location, location, progression, decisions):
     save_data = {
     "name": player.name,
     "class": player.ChClass,
@@ -13,6 +13,7 @@ def save(player, map_location, progression, decisions):
     "healing_factor": player.healing_factor,
     "heal_mult": player.heal_mult,
     "map_location": map_location,
+    "location": location,
     "progression": progression,
     "spared_enemies": decisions.spared_enemies,
     "spared_bosses": decisions.spared_bosses

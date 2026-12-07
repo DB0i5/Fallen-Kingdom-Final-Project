@@ -80,6 +80,27 @@ boss_map = {
     "enemy": models.King_of_the_corrupted
 }
 
+map1_keys = [
+    "M_1_Valendore_p",
+    "M_1_Rainas_Keep_p",
+    "M_1_Hoardlands_p",
+    "M_1_Damrogs_Domain_p"
+]
+
+map2_keys = [
+    "M_2_Bloodstained_Fields_p",
+    "M_2_Fallen_Encampment_p",
+    "M_2_Royal_Siegegrounds_p",
+    "M_2_Ardins_Last_Stand_p"
+]
+
+map3_keys = [
+    "M_3_Forsaken_Burialgrounds_p",
+    "M_3_Crypts_of_the_Fallen_p",
+    "M_3_Tomb_of_the_Necromancer_p",
+    "M_3_Isadoras_Sanctuary_p"
+]
+
 Story = {
     "prologue": [ "You awaken in your tent along the borders of your former kingdom. "
         "The morning air is cold, and the faint glow of sunrise begins "
