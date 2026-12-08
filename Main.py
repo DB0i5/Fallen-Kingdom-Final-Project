@@ -172,6 +172,35 @@ def boss_prog(progress):
 
     return progress
 
+def combat_reg(player, enemy):
+    p_turns = player.turns
+    e_turns = enemy.turns
+    weapon = None
+    for item in player.inventory:
+        if item.type == "sword" or item.type == "bow" or item.type == "staff":
+            weapon = item
+    p_damage = player.damage_factor * weapon.damage_mult
+    while player.health > 0 and enemy.health > 0:
+        enemy.turns = e_turns
+        player.turns = p_turns
+        while player.turns > 0 and enemy.health > 0: 
+            print("=======Options=======")
+            print("1. Items")
+            print("2. Attack")
+            print("=====================")
+            choice = input("What will you do? ")
+            if choice == "2" or choice.upper() == "ATTACK":
+                enemy.HealthLoss(p_damage)
+                player.turns -= 1
+        if enemy.health > 0:
+            while enemy.turns > 0 and player.health > 0: 
+                if enemy.health > enemy.max_health * .25 and enemy.health - p_damage > 0:
+                    player.HealthLoss(enemy.attack())
+                    enemy.turns -=1
+                else:
+                    enemy.HealthGain()
+                    enemy.turns -=1
+
 def Menu():
     while True:
         DispMenuOptions()

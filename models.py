@@ -125,21 +125,6 @@ st_potion_low = item("Lesser Strength Potion", 0, 0, "potion", 1.25, 0, 0)
 st_potion_mid = item("Strength Potion", 0, 0, "potion", 1.5, 0, 0)
 st_potion_high = item("Greater Strength Potion", 0, 0, "potion", 1.75, 0, 0)
 st_potion_extreme = item("Strength of the Gods", 0, 0, "potion", 2, 0, 0)
-tome_taint = item("Tome of Tainted Healing", 0, 0, "tome", 0, 0, 0.75)
-tome_cursed_blood = item("Tome of Cursed Blood", 0, 45, "tome", 1.25, 0, 0.1)
-featherweight_I = item("Featherweight I", 0, 0, "charm", 0, 1, 0)
-featherweight_II = item("Featherweight II", 0, 0, "charm", 0, 2, 0)
-featherweight_III = item("Featherweight III", 0, 0, "charm", 0, 3, 0)
-angelic_blessing_I = item("Angelic Blessing I", 0, 0, "charm", 1.15, 0, 0)
-angelic_blessing_II = item("Angelic Blessing II", 0, 0, "charm", 1.2, 0, 0)
-angelic_blessing_III = item("Angelic Blessing III", 0, 0, "charm", 1.25, 0, 0)
-angelic_blessing_IV = item("Angelic Blessing IV", 0, 0, "charm", 1.45, 0, 0)
-angelic_blessing_V = item("Angelic Blessing V", 0, 0, "charm", 1.5, 0, 0)
-ferocity_I = item("Ferocity I", 0, 10, "charm", 0, 0, 0)
-ferocity_II = item("Ferocity II", 0, 15, "charm", 0, 0, 0)
-ferocity_III = item("Ferocity III", 0, 20, "charm", 0, 0, 0)
-ferocity_IV = item("Ferocity IV", 0, 25, "charm", 0, 0, 0)
-ferocity_V = item("Ferocity V", 0, 30, "charm", 0, 0, 0)
 health_upgrade_I = item("Health Upgrade I", 10, 0, "Upgrade", 0, 0, 0)
 health_upgrade_II = item("Health Upgrade II", 25, 0, "Upgrade", 0, 0, 0)
 #(add more as more is developed)
@@ -200,9 +185,9 @@ warlock = Player(None, 100, "Warlock", 25, 1, 30, 100, 1)
 worn_supply_chest = container("good", 1, "Worn supply chest")
 worn_supply_chest.inventory=[h_potion_low, st_potion_low, sp_potion_low]
 goblin_chest = container("great", 1, "Goblin chest")
-goblin_chest.inventory=[h_potion_low, sp_potion_mid, featherweight_I]
+goblin_chest.inventory=[h_potion_low, sp_potion_mid]
 chieftains_treasure = container("impeccable", 1, "Chieftain's treasure")
-chieftains_treasure.inventory=[h_potion_mid, st_potion_high, ferocity_I]
+chieftains_treasure.inventory=[h_potion_mid, st_potion_high]
 damrogs_royal_hoard = container("godly", 1, "Damrog's Royal Hoard")
 damrogs_royal_hoard.inventory=[h_potion_high, st_potion_extreme, tome_entrap, sp_potion_high]
 #==========================================================
@@ -211,26 +196,26 @@ damrogs_royal_hoard.inventory=[h_potion_high, st_potion_extreme, tome_entrap, sp
 #----------------------------------------------------------
 #Map 2=====================================================
 soldiers_supply_chest = container("good", 2, "Soldiers Supply Chest")
-soldiers_supply_chest.inventory =[h_potion_low, h_potion_mid, ferocity_I, sp_potion_mid]
+soldiers_supply_chest.inventory =[h_potion_low, h_potion_mid, sp_potion_mid]
 military_strongbox = container("great", 2, "Military Strongbox")
-military_strongbox.inventory =[h_potion_high, sp_potion_mid, featherweight_II, ferocity_I]
+military_strongbox.inventory =[h_potion_high, sp_potion_mid]
 commanders_cache = container("impeccable", 2, "Commanders cache")
-commanders_cache.inventory =[health_upgrade_I, ferocity_II, angelic_blessing_I, h_potion_high, st_potion_high, featherweight_III]
+commanders_cache.inventory =[health_upgrade_I, h_potion_high, st_potion_high]
 ardins_war_treasury = container("godly", 2, "Ardins war treasury")
-ardins_war_treasury.inventory =[health_upgrade_II, angelic_blessing_III, angelic_blessing_II, h_potion_high, st_potion_extreme, tome_cursed_blood]
+ardins_war_treasury.inventory =[health_upgrade_II, h_potion_high, st_potion_extreme]
 #==========================================================
 #----------------------------------------------------------
 
 #----------------------------------------------------------
 #Map 3=====================================================
 forgotten_coffers = container("good", 3, "Forgotten Coffers")
-forgotten_coffers.inventory =[angelic_blessing_II, h_potion_high]
+forgotten_coffers.inventory =[h_potion_high]
 crypt_chest = container("great", 3, "Crypt Chest")
-crypt_chest.inventory =[sp_potion_high, st_potion_extreme, ferocity_IV]
+crypt_chest.inventory =[sp_potion_high, st_potion_extreme]
 necromancers_reliquary = container("impeccable", 3, "Necromancers reliquary")
-necromancers_reliquary.inventory =[health_upgrade_II, tome_taint, tome_entrap, angelic_blessing_IV, sp_potion_high]
+necromancers_reliquary.inventory =[health_upgrade_II, tome_entrap, sp_potion_high]
 isadoras_forbidden_vault = container("godly", 3, "Isadora's forbidden vault")
-isadoras_forbidden_vault.inventory =[health_upgrade_II, tome_entrap, angelic_blessing_V, ferocity_V, h_potion_high, st_potion_extreme, sp_potion_high, health_upgrade_I]
+isadoras_forbidden_vault.inventory =[health_upgrade_II, tome_entrap, h_potion_high, st_potion_extreme, sp_potion_high, health_upgrade_I]
 #==========================================================
 #----------------------------------------------------------
 
