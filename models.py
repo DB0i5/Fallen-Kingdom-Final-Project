@@ -24,8 +24,8 @@ class Player:
         else:
             self.health -= damage
 
-    def HealthGain(self):
-        heal = round(self.heal_mult * self.healing_factor)
+    def HealthGain(self, item):
+        heal = round(self.heal_mult * item)
         if self.health + heal > self.max_health:
             self.health = self.max_health
         else:
@@ -48,7 +48,7 @@ class Player:
         self.inventory.remove(item)
 
 class Enemy:
-    def __init__(self, type, name, health, damage_factor, turns, healing_factor, max_health, level, boss):
+    def __init__(self, type, name, health, damage_factor, turns, healing_factor, max_health, level, boss, map):
         self.type = type
         self.name = name
         self.health = health
@@ -58,6 +58,7 @@ class Enemy:
         self.max_health = max_health
         self.level = level
         self.boss = boss
+        self.map = map
 
     def HealthLoss(self, damage):
         if damage >= self.health:
@@ -151,18 +152,18 @@ staff_of_the_fallen = weapon(7.25, 4, "staff", "Staff of the Fallen")
 
 #----------------------------------------------------------
 #Enemies===================================================
-goblin_peasant = Enemy("Goblin Peasant", None, 50, 10, 1, 5, 50, 1, False)
-goblin_runt = Enemy("Goblin Runt", None, 75, 20, 1, 15, 75, 2, False)
-goblin_soldier = Enemy("Goblin Soldier", None, 100, 20, 2, 18, 100, 3, False)
-goblin_king = Enemy("Goblin King", "Damrog", 150, 30, 2, 25, 150, 4, True)
-army_soldier = Enemy("Soldier", None, 100, 25, 1, 20, 100, 1, False)
-army_archer = Enemy("Archer", None, 125, 30, 2, 25, 125, 2, False)
-army_high_rank = Enemy("High rank officer", None, 150, 30, 1, 30, 150, 3, False)
-army_leader = Enemy("Leader of the royal army", "Ardin The Great", 200, 40, 1, 35, 200, 4, True)
-undead_soldier = Enemy("Undead soldier", None, 150, 25, 1, 20, 150, 1, False)
-skelatal_troop = Enemy("Skelital Troop", None, 175, 35, 2, 30, 175, 2, False)
-undead_mage = Enemy("Undead Mage", None, 200, 40, 3, 45, 200, 3, False)
-mother_of_the_graves = Enemy("Mother of the Graves", "Isidora", 250, 45, 3, 50, 250, 4, True)
+goblin_peasant = Enemy("Goblin Peasant", None, 50, 10, 1, 5, 50, 1, False, 1)
+goblin_runt = Enemy("Goblin Runt", None, 75, 20, 1, 15, 75, 2, False, 1)
+goblin_soldier = Enemy("Goblin Soldier", None, 100, 20, 2, 18, 100, 3, False, 1)
+goblin_king = Enemy("Goblin King", "Damrog", 150, 30, 2, 25, 150, 4, True, 1)
+army_soldier = Enemy("Soldier", None, 100, 25, 1, 20, 100, 1, False, 2)
+army_archer = Enemy("Archer", None, 125, 30, 2, 25, 125, 2, False, 2)
+army_high_rank = Enemy("High rank officer", None, 150, 30, 1, 30, 150, 3, False, 2)
+army_leader = Enemy("Leader of the royal army", "Ardin The Great", 200, 40, 1, 35, 200, 4, True, 2)
+undead_soldier = Enemy("Undead soldier", None, 150, 25, 1, 20, 150, 1, False, 3)
+skelatal_troop = Enemy("Skelital Troop", None, 175, 35, 2, 30, 175, 2, False, 3)
+undead_mage = Enemy("Undead Mage", None, 200, 40, 3, 45, 200, 3, False, 3)
+mother_of_the_graves = Enemy("Mother of the Graves", "Isidora", 250, 45, 3, 50, 250, 4, True, 4)
 King_of_the_corrupted = Enemy("King of the Corrupted", "Malichondrin", 350, 75, 3, 75, 350, 1, True)
 #==========================================================
 #----------------------------------------------------------
