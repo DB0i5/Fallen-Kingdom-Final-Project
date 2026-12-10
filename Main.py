@@ -323,6 +323,7 @@ def combat_reg(player, enemy):
         input("\nPress Enter to Continue...")
         
         print(f"The enemy is grateful for your mercy. As a token of appreciation they point to a nearby loot box with the words {chest.name} engraved into it.")
+        story.decision_handler.spare(enemy)
         input("\nPress Enter to Continue...")
         for item in chest.inventory:
             if item.type == "Upgrade":
@@ -340,6 +341,143 @@ def combat_reg(player, enemy):
         input("\nPress Enter to Continue...")
         
         print(f"The enemy falls, and nearby lies a chest with the words {chest.name} engraved into it! You step over and open it up.")
+        input("\nPress Enter to Continue...")
+        for item in chest.inventory:
+            if item.type == "Upgrade":
+                player.h_upgrade(item)
+                print(f"You recieved a health upgrade! Max Health: {player.max_health}")
+                input("\nPress Enter to Continue...")
+            else: 
+                player.inventory.append(item)
+                print(f"You've recieved {item.name}!")
+                input("\nPress Enter to Continue...")
+        player.health = player.max_health
+        return "killed"
+    elif spared == False and player.health <= 0:
+        return "dead"
+
+def combat_boss(player, enemy):
+    chest = None
+    if enemy.map == 1:
+        chest = models.damrogs_royal_hoard
+    elif enemy.map == 2:
+        chest = models.ardins_war_treasury
+    elif enemy.map == 3:
+        chest = models.isadoras_forbidden_vault
+    spared = False
+    p_turns = player.turns
+    e_turns = enemy.turns
+    p_strength = player.damage_factor
+    enemy_skip = 0
+    weapon = None
+    for item in player.inventory:
+        if item.type == "sword" or item.type == "bow" or item.type == "staff":
+            weapon = item
+    while player.health > 0 and enemy.health > 0 and spared == False:
+        enemy.turns = e_turns
+        player.turns = p_turns
+        player.damage_factor = p_strength
+        enemy_skip = 0
+        while player.turns > 0 and enemy.health > 0 and spared == False:
+            player.display_info()
+            p_damage = player.damage_factor * weapon.damage_mult
+            while True:
+                if p_damage * player.turns >= enemy.health:
+                    if enemy.map == 1 and story.decision_handler.spared_enemies == 3:
+                        print("You can now spare this enemy!")
+                        print("=======Options=======")
+                        print("1. Kill")
+                        print("2. Spare")
+                        print("=====================")
+                        choice = input("What will you do? ")
+                    elif enemy.map == 2 and story.decision_handler.spared_enemies == 6 and len(story.decision_handler.spared_bosses) == 1:
+                         print("You can now spare this enemy!")
+                         print("=======Options=======")
+                         print("1. Kill")
+                         print("2. Spare")
+                         print("=====================")
+                         choice = input("What will you do? ")
+                    elif enemy.map == 3 and story.decision_handler.spared_enemies == 9 and len(story.decision_handler.spared_bosses) == 2:
+                        print("You can now spare this enemy!")
+                        print("=======Options=======")
+                        print("1. Kill")
+                        print("2. Spare")
+                        print("=====================")
+                        choice = input("What will you do?")
+                    else: 
+                        print(f"{enemy.name} senses the death of a fellow kingdom member, they will not accept mercy by your hand. They will not stop fighting.")
+                        print("========Options========")
+                        print("Mercy is off the table")
+                        print("=======================")
+                        input("Press Enter To Kill... ")
+                        enemy.health = 0
+                        break
+
+                    if choice == "1" or choice.upper() == "KILL":
+                        enemy.health = 0
+                        break
+                    elif choice == "2" or choice.upper() == "SPARE":
+                        spared = True
+                        break
+                    else:
+                        print("It seems you do not have the ability to do that!") 
+                else:
+                    print("=======Options=======")
+                    print("1. Items")
+                    print("2. Attack")
+                    print("=====================")
+                    choice = input("What will you do? ")
+                    if choice == "1" or choice.upper() == "ITEMS":
+                        enemy_skip = combat_items(player)
+                        break
+                    elif choice == "2" or choice.upper() == "ATTACK":
+                        print(f"You attack the enemy, dealing {p_damage} damage.")
+                        enemy.HealthLoss(p_damage)
+                        player.turns -= 1
+                        input("\nPress Enter to Continue...")
+                        break
+                    else: 
+                        print("It seems you do not have the ability to do that!")
+        if enemy.health > 0 and enemy_skip == 0 and spared == False:
+            enemy.disp_info()
+            while enemy.turns > 0 and player.health > 0: 
+                if enemy.health > enemy.max_health * .25 and enemy.health - p_damage > 0:
+                    player.HealthLoss(enemy.attack())
+                    enemy.turns -=1
+                    print(f"{enemy.type} attacks dealing {enemy.damage_factor} damage.")
+                    input("\nPress Enter to Continue...")
+                else:
+                    enemy.HealthGain()
+                    enemy.turns -=1
+                    print(f"{enemy.type} heals, bringing their health up to {enemy.health}.")
+                    input("\nPress Enter to Continue...")
+    enemy.turns = e_turns
+    player.turns = p_turns
+    player.damage_factor = p_strength
+
+    if spared == True:
+        print("The act of mercy restores your mind body and spirit! Health restored.")
+        input("\nPress Enter to Continue...")
+        
+        print(f"{enemy.name} is grateful for your mercy! They take you to their personal stash. Labeled with a sign: {chest.name}")
+        story.decision_handler.spare(enemy)
+        input("\nPress Enter to Continue...")
+        for item in chest.inventory:
+            if item.type == "Upgrade":
+                player.h_upgrade(item)
+                print(f"You recieved a health upgrade! Max Health: {player.max_health}")
+                input("\nPress Enter to Continue...")
+            else: 
+                player.inventory.append(item)
+                print(f"You've recieved {item.name}!")
+                input("\nPress Enter to Continue...")
+        player.health = player.max_health
+        return "spared"
+    elif spared == False and enemy.health <= 0:
+        print("The sight of your fallen enemy fills you with relief! Health restored.")
+        input("\nPress Enter to Continue...")
+        
+        print(f"{enemy.name} falls, and without hesitation you make your way towards a building. The words {chest.name} hanging above its door frame.")
         input("\nPress Enter to Continue...")
         for item in chest.inventory:
             if item.type == "Upgrade":
