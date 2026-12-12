@@ -16,7 +16,8 @@ def save(player, map_location, location, progression, decisions):
     "location": location,
     "progression": progression,
     "spared_enemies": decisions.spared_enemies,
-    "spared_bosses": decisions.spared_bosses
+    "spared_bosses": decisions.spared_bosses,
+    "inventory": inv_save(player)
 }
     filename = player.name + ".json"
     with open (filename, "w") as file:
@@ -51,3 +52,57 @@ def load(name):
         save_data = json.load(file)
 
     return save_data 
+
+def inv_save(player):
+    items = []
+    for item in player.inventory:
+        items.append(item.name)
+    return(items)
+
+item_lookup = {
+    # Swords
+    models.starter_sword.name: models.starter_sword,
+    models.knights_oath.name: models.knights_oath,
+
+    # Bows
+    models.starter_bow.name: models.starter_bow,
+    models.woodmasters_bow.name: models.woodmasters_bow,
+    models.bow_of_betrayal.name: models.bow_of_betrayal,
+    models.bow_of_the_damned.name: models.bow_of_the_damned,
+
+    # Staffs
+    models.starter_staff.name: models.starter_staff,
+    models.dead_mans_staff.name: models.dead_mans_staff,
+    models.defectioners_staff.name: models.defectioners_staff,
+    models.staff_of_the_fallen.name: models.staff_of_the_fallen,
+
+    # Health Potions
+    models.h_potion_low.name: models.h_potion_low,
+    models.h_potion_mid.name: models.h_potion_mid,
+    models.h_potion_high.name: models.h_potion_high,
+
+    # Speed Potions
+    models.sp_potion_low.name: models.sp_potion_low,
+    models.sp_potion_mid.name: models.sp_potion_mid,
+    models.sp_potion_high.name: models.sp_potion_high,
+
+    # Strength Potions
+    models.st_potion_low.name: models.st_potion_low,
+    models.st_potion_mid.name: models.st_potion_mid,
+    models.st_potion_high.name: models.st_potion_high,
+    models.st_potion_extreme.name: models.st_potion_extreme,
+
+    # Tomes
+    models.tome_entrap.name: models.tome_entrap
+}
+
+def inv_load(name):
+    filename = name + ".json"
+    with open(filename, "r") as file:
+        save_data = json.load(file)
+        saved_items = save_data["inventory"]
+        items = []
+        for item in saved_items:
+            items.append(item_lookup[item])
+    return items
+                    

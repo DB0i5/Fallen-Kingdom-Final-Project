@@ -1752,6 +1752,19 @@ Story = {
         "ENDING UNLOCKED: "
         "RULER OF NOTHING"
     ],
+
+    "boss_a_dead": [
+    "Your weapon slips from your grasp as you collapse before Malichondrin. The king looks upon you with contempt, watching as the last of your strength fades.",
+
+    "After years of exile, preparation, and hardship, your attempt to reclaim the throne has ended in defeat.",
+
+    "Malichondrin returns to his throne, and the kingdom remains under his rule. Whatever hope remained among its people fades into silence.",
+
+    "The kingdom you fought so desperately to restore shall remain forever fallen.",
+
+    "ENDING UNLOCKED: ",
+    "The Fallen Heir"
+],
 }
 
 class decisions:
@@ -1793,3 +1806,5 @@ class decisions:
                     print(f"{choice_enemy} is not a valid option.")
                 
 decision_handler = decisions()
+
+dead = dead = "Your strength fades as you collapse to the ground. After years of exile and preparation, your journey has come to an unfortunate end. The kingdom you once called home remains beyond your grasp, and your name becomes yet another forgotten chapter in its fallen history."

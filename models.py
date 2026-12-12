@@ -119,9 +119,9 @@ tome_entrap = item("Tome of Entrapment", 0, 0, "tome", 0, 0, 0)
 h_potion_low = item("Lesser Health Potion", 25, 0, "potion", 0, 0, 0)
 h_potion_mid = item("Health Potion", 50, 0, "potion", 0, 0, 0)
 h_potion_high = item("Greater Health Potion", 75, 0, "potion", 0, 0, 0)
-sp_potion_low = item("Lesser Speed Potion", 0, 0, "potion", 0, 1, 0)
-sp_potion_mid = item("Speed Potion", 0, 0, "potion", 0, 2, 0)
-sp_potion_high = item("Greater Speed Potion", 0, 0, "potion", 0, 3, 0)
+sp_potion_low = item("Lesser Speed Potion", 0, 0, "potion", 0, 2, 0)
+sp_potion_mid = item("Speed Potion", 0, 0, "potion", 0, 3, 0)
+sp_potion_high = item("Greater Speed Potion", 0, 0, "potion", 0, 4, 0)
 st_potion_low = item("Lesser Strength Potion", 0, 0, "potion", 1.25, 0, 0)
 st_potion_mid = item("Strength Potion", 0, 0, "potion", 1.5, 0, 0)
 st_potion_high = item("Greater Strength Potion", 0, 0, "potion", 1.75, 0, 0)
@@ -163,8 +163,8 @@ army_leader = Enemy("Leader of the royal army", "Ardin The Great", 200, 40, 1, 3
 undead_soldier = Enemy("Undead soldier", None, 150, 25, 1, 20, 150, 1, False, 3)
 skelatal_troop = Enemy("Skelital Troop", None, 175, 35, 2, 30, 175, 2, False, 3)
 undead_mage = Enemy("Undead Mage", None, 200, 40, 3, 45, 200, 3, False, 3)
-mother_of_the_graves = Enemy("Mother of the Graves", "Isidora", 250, 45, 3, 50, 250, 4, True, 4)
-King_of_the_corrupted = Enemy("King of the Corrupted", "Malichondrin", 350, 75, 3, 75, 350, 1, True)
+mother_of_the_graves = Enemy("Mother of the Graves", "Isidora", 250, 45, 3, 50, 250, 4, True, 3)
+King_of_the_corrupted = Enemy("King of the Corrupted", "Malichondrin", 350, 75, 3, 75, 350, 1, True, 4)
 #==========================================================
 #----------------------------------------------------------
 

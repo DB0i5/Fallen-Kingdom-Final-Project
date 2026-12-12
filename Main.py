@@ -52,6 +52,7 @@ def NewGame():
     else:
         print(f"Ahh... a {Player.ChClass} named {name}. How splendid!")
     print(f"Well, {name}, I shouldn't keep you long. You have quite the long journey ahead of you.")
+    Player.create_inventory()
     map_level = 0
     location = 0
     progress = 0
@@ -81,6 +82,7 @@ def LoadGame():
             return
         elif save in saves:
             break
+    
     save_data = storage.load(save)
     if save_data["class"].lower() == "knight":
         player = models.knight
@@ -88,7 +90,13 @@ def LoadGame():
         player = models.archer
     elif save_data["class"].lower() == "warlock":
         player = models.warlock
+
+    inv_data = storage.inv_load(save)
+    player.inventory = inv_data
+
     player.name = save_data["name"]
+    player.health = save_data["health"]
+    player.max_health = save_data["max_health"]
     player.damage_factor = save_data["damage_factor"]
     player.turns = save_data["turns"]
     player.healing_factor = save_data["healing_factor"]
@@ -118,47 +126,126 @@ def DelSavFil():
     else:
         print("Deletion cancelled.")
 
-def map1_prog(location, progress):
+def map1_prog(location, progress, player):
     paragraphs = story.Story[story.map1_keys[location]]
 
     print("\n" + paragraphs[progress])
-    input("\nPress Enter to Continue...")
+    save = input("\nPress Enter to Continue...")
+    if save.upper() == "SAVE":
+        storage.save(player, 0, location, progress, story.decision_handler)
+        print("Save Successful")
+
 
     progress += 1
 
     if progress >= len(paragraphs):
-        progress = 0
-        location += 1
+        if location == 0:
+            result = combat_reg(player, models.goblin_peasant)
+        elif location == 1: 
+            result = combat_reg(player, models.goblin_runt)
+        elif location == 2:
+            result = combat_reg(player, models.goblin_soldier)
+        elif location == 3:
+            result = combat_boss(player, models.goblin_king) 
+
+        if result == "killed":
+            outcome = "kill"
+        elif result == "spared":
+            outcome = "spare"
+        elif result == "dead":
+            outcome = "dead"
+        
+        if outcome == "kill" or outcome == "spare":
+            for line in story.Story[story.map1_keys[location][:-1] + "a_" + outcome]:
+                print("\n" + line)
+                input("\nPress Enter To Continue...")
+            progress = 0
+            location += 1
+        else:
+            print(story.dead)
 
     return location, progress
 
 
-def map2_prog(location, progress):
+def map2_prog(location, progress, player):
     paragraphs = story.Story[story.map2_keys[location]]
 
     print("\n" + paragraphs[progress])
-    input("\nPress Enter to Continue...")
+    save = input("\nPress Enter to Continue...")
+    if save.upper() == "SAVE":
+        storage.save(player, 1, location, progress, story.decision_handler)
+        print("Save Successful")
+        
 
     progress += 1
 
     if progress >= len(paragraphs):
-        progress = 0
-        location += 1
+        if location == 0:
+            result = combat_reg(player, models.army_soldier)
+        elif location == 1: 
+            result = combat_reg(player, models.army_archer)
+        elif location == 2:
+            result = combat_reg(player, models.army_high_rank)
+        elif location == 3:
+            result = combat_boss(player, models.army_leader) 
+
+        if result == "killed":
+            outcome = "kill"
+        elif result == "spared":
+            outcome = "spare"
+        elif result == "dead":
+            outcome = "dead"
+        
+        if outcome == "kill" or outcome == "spare":
+            for line in story.Story[story.map2_keys[location][:-1] + "a_" + outcome]:
+                print("\n" + line)
+                input("\nPress Enter To Continue...")
+            progress = 0
+            location += 1
+        else:
+            print(story.dead)
 
     return location, progress
 
 
-def map3_prog(location, progress):
+def map3_prog(location, progress, player):
     paragraphs = story.Story[story.map3_keys[location]]
 
     print("\n" + paragraphs[progress])
-    input("\nPress Enter to Continue...")
+    save = input("\nPress Enter to Continue...")
+    if save.upper() == "SAVE":
+        storage.save(player, 2, location, progress, story.decision_handler)
+        print("Save Successful")
 
     progress += 1
 
     if progress >= len(paragraphs):
-        progress = 0
-        location += 1
+        if location == 0:
+            result = combat_reg(player, models.undead_soldier)
+        elif location == 1: 
+            result = combat_reg(player, models.skelatal_troop)
+        elif location == 2:
+            result = combat_reg(player, models.undead_mage)
+        elif location == 3:
+            result = combat_boss(player, models.mother_of_the_graves) 
+
+        if result == "killed":
+            outcome = "kill"
+        elif result == "spared":
+            outcome = "spare"
+        elif result == "dead":
+            outcome = "dead"
+
+        if outcome == "kill" or outcome == "spare":
+            for line in story.Story[story.map3_keys[location][:-1] + "a_" + outcome]:
+                print("\n" + line)
+                input("\nPress Enter To Continue...")
+            progress = 0
+            location += 1
+        else:
+            print(story.dead)
+
+        
 
     return location, progress
 
@@ -216,16 +303,21 @@ def combat_items(player):
     enemy_skip = 0
     if selected_item.heal_factor > 0:
         player.HealthGain(selected_item.heal_factor)
+        print(f"You used {selected_item.name}! Health increased by {selected_item.heal_factor}, your health is now {player.health}/{player.max_health}.")
     elif selected_item.turn > 0:
         player.turns += selected_item.turn
+        print(f"You used {selected_item.name}! +{selected_item.turn} turns this round!")
     elif selected_item.dam_mult > 0:
         player.damage_factor *= selected_item.dam_mult
+        print(f"You used {selected_item.name}! Damage for the rest of this round is now multiplied by {selected_item.dam_mult}")
     elif selected_item.turn == 0 and selected_item.heal_factor == 0 and selected_item.dam_mult == 0:
         player.turns = selected_item.turn
         enemy_skip = 1
+        print(f"You used {selected_item.name}! Chains shoot up from the ground, wrapping around the enemy's wrists and pulling them to their knees. Their turn is skipped for this round, and the rest of your energy is drained.")
     player.remove_item(selected_item)
     if player.turns > 0:
         player.turns -= 1
+    input("\nPress Enter To Continue...")
     return enemy_skip
 
 def combat_reg(player, enemy):
@@ -458,6 +550,9 @@ def combat_boss(player, enemy):
     if spared == True:
         print("The act of mercy restores your mind body and spirit! Health restored.")
         input("\nPress Enter to Continue...")
+        player.turns += 1
+        print(f"Turn Upgrade Received! You now have {player.turns} turns per round.")
+        input("\nPress Enter to Continue")
         
         print(f"{enemy.name} is grateful for your mercy! They take you to their personal stash. Labeled with a sign: {chest.name}")
         story.decision_handler.spare(enemy)
@@ -476,6 +571,9 @@ def combat_boss(player, enemy):
     elif spared == False and enemy.health <= 0:
         print("The sight of your fallen enemy fills you with relief! Health restored.")
         input("\nPress Enter to Continue...")
+        player.turns += 1
+        print(f"Turn Upgrade Received! You now have {player.turns} turns per round.")
+        input("\nPress Enter To Continue...")
         
         print(f"{enemy.name} falls, and without hesitation you make your way towards a building. The words {chest.name} hanging above its door frame.")
         input("\nPress Enter to Continue...")
@@ -492,6 +590,85 @@ def combat_boss(player, enemy):
         return "killed"
     elif spared == False and player.health <= 0:
         return "dead"
+
+def combat_final(player, enemy):
+    notification = 0
+    p_turns = player.turns
+    e_turns = enemy.turns
+    p_strength = player.damage_factor
+    enemy_skip = 0
+    weapon = None
+    for item in player.inventory:
+        if item.type == "sword" or item.type == "bow" or item.type == "staff":
+            weapon = item
+    while player.health > 0 and enemy.health > 0:
+        enemy.turns = e_turns
+        player.turns = p_turns
+        player.damage_factor = p_strength
+        enemy_skip = 0
+        while player.turns > 0 and enemy.health > 0:
+            player.display_info()
+            p_damage = player.damage_factor * weapon.damage_mult
+            while True:
+                print("=======Options=======")
+                print("1. Items")
+                print("2. Attack")
+                print("=====================")
+                choice = input("What will you do? ")
+                if choice == "1" or choice.upper() == "ITEMS":
+                    enemy_skip = combat_items(player)
+                    break
+                elif choice == "2" or choice.upper() == "ATTACK":
+                    print(f"You attack the enemy, dealing {p_damage} damage.")
+                    enemy.HealthLoss(p_damage)
+                    player.turns -= 1
+                    input("\nPress Enter to Continue...")
+                    break
+                else: 
+                    print("It seems you do not have the ability to do that!")
+        if len(story.decision_handler.spared_bosses) > 0:
+            spared = story.decision_handler.spared_bosses
+            for boss in spared:
+                if enemy.health > 0:
+                    if boss == "Damrog":
+                        print(f"Damrog throws rusty throwing stars at Malichondrin, dealing {models.goblin_king.damage_factor} damage.")
+                        enemy.HealthLoss(models.goblin_king.damage_factor)
+                        input("\nPress Enter to Continue...")
+                    elif boss == "Ardin The Great":
+                        print(f"Ardin rushes Malichondrin, swinging his sword. The blow connecting, Malichondrin takes {models.army_leader.damage_factor} damage.")
+                        enemy.HealthLoss(models.army_leader.damage_factor)
+                        input("\nPress Enter to Continue...")
+                    elif boss == "Isidora":
+                        print(f"Isidora slams her staff on the ground, the room shakes, Malichondrin stumbles. She points her staff at Malichondrin and from the tip, a beam as bright as the sun and blue as the sky bursts. Malichondrin takes {models.mother_of_the_graves.damage_factor} damage.")
+                        enemy.HealthLoss(models.mother_of_the_graves.damage_factor)
+                        input("\nPress Enter to Continue...")
+                else:
+                    break
+        else:
+            if notification == 0:
+                print("Nobody is here to help with this battle.")
+                notification += 1
+        if enemy.health > 0 and enemy_skip == 0:
+            enemy.disp_info()
+            while enemy.turns > 0 and player.health > 0: 
+                if enemy.health > enemy.max_health * .25 and enemy.health - p_damage > 0:
+                    player.HealthLoss(enemy.attack())
+                    enemy.turns -=1
+                    print(f"{enemy.type} attacks dealing {enemy.damage_factor} damage.")
+                    input("\nPress Enter to Continue...")
+                else:
+                    enemy.HealthGain()
+                    enemy.turns -=1
+                    print(f"{enemy.type} heals, bringing their health up to {enemy.health}.")
+                    input("\nPress Enter to Continue...")
+    enemy.turns = e_turns
+    player.turns = p_turns
+    player.damage_factor = p_strength
+
+    if player.health <= 0:
+        return "dead"
+    elif enemy.health <= 0:
+        return "killed"
 
 def Menu():
     while True:
@@ -528,12 +705,17 @@ if player is not None:
     if map_level == 0 and location == 0 and progress == 0:
         for paragraph in story.Story["prologue"]:
             print("\n" + paragraph)
-            input("\nPress Enter to Continue...")
+            choice = input("\nPress Enter to Continue...")
+            if choice.upper() == "SAVE":
+                storage.save(player, map_level, location, progress, story.decision_handler)
+                print("Save Successful")
+            elif input == "":
+                continue
 
-    while map_level < 4:
+    while map_level < 4 and player.health > 0:
 
         if map_level == 0:
-            location, progress = map1_prog(location, progress)
+            location, progress = map1_prog(location, progress, player)
 
             if location >= len(story.map1_keys):
                 map_level += 1
@@ -541,7 +723,7 @@ if player is not None:
                 progress = 0
 
         elif map_level == 1:
-            location, progress = map2_prog(location, progress)
+            location, progress = map2_prog(location, progress, player)
 
             if location >= len(story.map2_keys):
                 map_level += 1
@@ -549,7 +731,7 @@ if player is not None:
                 progress = 0
 
         elif map_level == 2:
-            location, progress = map3_prog(location, progress)
+            location, progress = map3_prog(location, progress, player)
 
             if location >= len(story.map3_keys):
                 map_level += 1
@@ -560,5 +742,24 @@ if player is not None:
             if progress < len(story.Story["boss_p"]):
                 progress = boss_prog(progress)
             else:
-                print("\nFinal boss encounter not implemented.")
-                break
+                result = combat_final(player, models.King_of_the_corrupted)
+                if result == "killed":
+                    if len(story.decision_handler.spared_bosses) > 0:
+                        for line in story.Story["boss_a_support"]:
+                            print("\n" + line)
+                            input("\nPress Enter To Continue...")
+                        for boss in story.decision_handler.spared_bosses:
+                            if boss == "Ardin The Great":
+                                boss = "ardin"
+                            for line in story.Story["boss_ending_"+boss.lower()]:
+                                print(line)
+                                input("\nPress Enter To Continue...")
+                    else:
+                        for line in story.Story["boss_a"]:
+                            print(line)
+                            input("\nPress Enter To Continue...")
+                elif result == "dead":
+                    for line in story.Story["boss_a_dead"]:
+                        print(line)
+                        input("\nPress Enter To Continue...")
+            break
