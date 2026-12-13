@@ -1278,7 +1278,7 @@ Story = {
         "he once served."
     ],
 
-    "boss_ally_isadora": [
+    "boss_ally_isidora": [
         "An unnatural chill sweeps "
         "through the chamber as "
         "Isadora, the Mother "
@@ -1586,7 +1586,7 @@ Story = {
         "oppress them."
     ],
 
-    "boss_ending_isadora": [
+    "boss_ending_isidora": [
         "Isadora, the Mother "
         "of the Graves, "
         "releases the fallen "

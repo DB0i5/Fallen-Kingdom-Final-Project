@@ -110,8 +110,75 @@ def LoadGame():
 
 
 def Instructions():
-    print("=======Instructions=======")
-    # Add instructions here
+    print("\n========== THE FALLEN KINGDOM ==========")
+    print("               INSTRUCTIONS")
+    print("========================================")
+
+    print("\n========== GETTING STARTED ==========")
+    print("Begin your journey by selecting New Game.")
+    print("Enter your character's name and choose between three classes:")
+    print("1. Knight")
+    print("2. Archer")
+    print("3. Warlock")
+    print("Each class has its own starting attributes.")
+    print("Your objective is to reclaim the fallen kingdom.")
+
+    print("\n========== NAVIGATION ==========")
+    print("Press Enter to progress through the story.")
+    print("When presented with options, enter the corresponding number.")
+    print("During combat, you may also enter the name of an available option.")
+
+    print("\n========== COMBAT ==========")
+    print("Combat is divided into rounds.")
+    print("Both you and your enemy have a limited number of turns per round.")
+    print("Attacking or using an item generally consumes one turn.")
+    print("Once your turns are exhausted, the enemy takes their turns.")
+    print("Enemies may choose to attack or restore their health.")
+    print("Your turns are restored at the beginning of each round.")
+    print("If your health reaches zero, your journey ends.")
+
+    print("\n========== ITEMS ==========")
+    print("Select Items during combat to access your inventory.")
+    print("Health Potions restore a portion of your health.")
+    print("Speed Potions grant additional turns during the current round.")
+    print("Strength Potions increase your damage for the current round.")
+    print("Tomes of Entrapment prevent the enemy from taking their turns.")
+    print("Using a Tome of Entrapment also forfeits your remaining turns.")
+    print("Consumable items are removed from your inventory upon use.")
+    print("Choose your items carefully, as supplies are limited.")
+    print("Select Back or enter 0 to return to the combat menu without using an item.")
+
+    print("\n========== MERCY ==========")
+    print("Not every enemy needs to be killed.")
+    print("When your potential damage for the remainder of a round is")
+    print("equal to or greater than the enemy's remaining health,")
+    print("you may be presented with the opportunity to spare them.")
+    print("Certain enemies will only accept mercy based on your previous decisions.")
+    print("Choose carefully. Your decisions may influence the fate of the kingdom.")
+
+    print("\n========== REWARDS AND UPGRADES ==========")
+    print("Defeating or sparing enemies rewards you with loot.")
+    print("Loot may contain potions, tomes, and permanent health upgrades.")
+    print("Overcoming regional bosses grants an additional turn per round.")
+    print("Your health is fully restored after overcoming an enemy.")
+
+    print("\n========== SAVING AND LOADING ==========")
+    print("To save your game, type SAVE instead of pressing Enter")
+    print("during the story leading up to regional encounters.")
+    print("Saving is not available during combat.")
+    print("To resume your journey, select Load Game from the main menu.")
+    print("Select your desired save file by its name or corresponding number.")
+    print("Enter / while selecting a save file to return to the main menu.")
+    print("Remember to save regularly to avoid losing progress.")
+
+    print("\n========== YOUR JOURNEY ==========")
+    print("Manage your resources wisely.")
+    print("Consider the consequences of your actions.")
+    print("Your choices will determine the legacy you leave behind.")
+    print("The fate of the Fallen Kingdom rests in your hands.")
+
+    input("\nPress Enter To Return To Menu...")
+    
 
 
 def DelSavFil():
@@ -251,14 +318,51 @@ def map3_prog(location, progress, player):
 
 
 def boss_prog(progress):
-    paragraphs = story.Story["boss_p"]
+    boss_end = 0
+    if len(story.decision_handler.spared_bosses) == 0:
+        paragraphs = story.Story["boss_p"]
+        for line in paragraphs:
+            print("\n" + paragraphs[progress])
+            input("\nPress Enter to Continue...")
+            progress += 1
+    else:
+        paragraphs = story.Story["boss_p_support"]
+        for line in paragraphs:
+            print("\n" + paragraphs[progress])
+            input("\nPress Enter to Continue...")
+            progress += 1
+        for enemy in story.decision_handler.spared_bosses:
+            if enemy == "Ardin The Great":
+                enemy = "Ardin"
+            for line in story.Story["boss_ally_" + enemy.lower()]:
+                print(line)
+                input("\nPress Enter To Continue...")
+        for line in story.Story["boss_p_support_final"]:
+            print(line)
+            input("\nPress Enter To Continue...")
+    result = combat_final(player, models.King_of_the_corrupted)
+    if result == "killed":
+        if len(story.decision_handler.spared_bosses) > 0:
+            for line in story.Story["boss_a_support"]:
+                print("\n" + line)
+                input("\nPress Enter To Continue...")
+            for boss in story.decision_handler.spared_bosses:
+                if boss == "Ardin The Great":
+                    boss = "ardin"
+                for line in story.Story["boss_ending_"+boss.lower()]:
+                    print(line)
+                    input("\nPress Enter To Continue...")
 
-    print("\n" + paragraphs[progress])
-    input("\nPress Enter to Continue...")
-
-    progress += 1
-
-    return progress
+        else:
+            for line in story.Story["boss_a"]:
+                print(line)
+                input("\nPress Enter To Continue...")
+    elif result == "dead":
+        for line in story.Story["boss_a_dead"]:
+            print(line)
+            input("\nPress Enter To Continue...")
+            
+    
 
 def combat_items(player):
     items = {
@@ -497,7 +601,7 @@ def combat_boss(player, enemy):
                         print("=====================")
                         choice = input("What will you do?")
                     else: 
-                        print(f"{enemy.name} senses the death of a fellow kingdom member, they will not accept mercy by your hand. They will not stop fighting.")
+                        print(f"{enemy.name} senses the death of a fellow kingdom member, they will not accept mercy by your hand.")
                         print("========Options========")
                         print("Mercy is off the table")
                         print("=======================")
@@ -739,27 +843,5 @@ if player is not None:
                 progress = 0
 
         elif map_level == 3:
-            if progress < len(story.Story["boss_p"]):
-                progress = boss_prog(progress)
-            else:
-                result = combat_final(player, models.King_of_the_corrupted)
-                if result == "killed":
-                    if len(story.decision_handler.spared_bosses) > 0:
-                        for line in story.Story["boss_a_support"]:
-                            print("\n" + line)
-                            input("\nPress Enter To Continue...")
-                        for boss in story.decision_handler.spared_bosses:
-                            if boss == "Ardin The Great":
-                                boss = "ardin"
-                            for line in story.Story["boss_ending_"+boss.lower()]:
-                                print(line)
-                                input("\nPress Enter To Continue...")
-                    else:
-                        for line in story.Story["boss_a"]:
-                            print(line)
-                            input("\nPress Enter To Continue...")
-                elif result == "dead":
-                    for line in story.Story["boss_a_dead"]:
-                        print(line)
-                        input("\nPress Enter To Continue...")
+            boss_prog(progress)
             break
