@@ -159,12 +159,12 @@ goblin_king = Enemy("Goblin King", "Damrog", 150, 20, 2, 25, 150, 4, True, 1)
 army_soldier = Enemy("Soldier", None, 100, 25, 1, 20, 100, 1, False, 2)
 army_archer = Enemy("Archer", None, 125, 30, 2, 25, 125, 2, False, 2)
 army_high_rank = Enemy("High rank officer", None, 150, 35, 1, 30, 150, 3, False, 2)
-army_leader = Enemy("Leader of the royal army", "Ardin The Great", 225, 40, 2, 35, 200, 4, True, 2)
+army_leader = Enemy("Leader of the royal army", "Ardin The Great", 225, 40, 2, 35, 225, 4, True, 2)
 undead_soldier = Enemy("Undead soldier", None, 150, 30, 1, 20, 150, 1, False, 3)
 skelatal_troop = Enemy("Skelital Troop", None, 175, 35, 2, 30, 175, 2, False, 3)
 undead_mage = Enemy("Undead Mage", None, 200, 40, 2, 45, 200, 3, False, 3)
-mother_of_the_graves = Enemy("Mother of the Graves", "Isidora", 275, 50, 2, 50, 250, 4, True, 3)
-King_of_the_corrupted = Enemy("King of the Corrupted", "Malichondrin", 400, 55, 2, 50, 350, 1, True, 4)
+mother_of_the_graves = Enemy("Mother of the Graves", "Isidora", 275, 50, 2, 50, 275, 4, True, 3)
+King_of_the_corrupted = Enemy("King of the Corrupted", "Malichondrin", 400, 55, 2, 50, 400, 1, True, 4)
 #==========================================================
 #----------------------------------------------------------
 
