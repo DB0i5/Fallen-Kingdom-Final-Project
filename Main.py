@@ -35,7 +35,6 @@ def DispMenuOptions():
     print("1. New Game")
     print("2. Load Game")
     print("3. Instructions")
-    print("4. Delete Current Save File")
 
 
 def NewGame():
@@ -179,20 +178,6 @@ def Instructions():
 
     input("\nPress Enter To Return To Menu...")
     
-
-
-def DelSavFil():
-    validateDel = input(
-        "Are you sure you would like to delete your current save file? "
-        "This cannot be undone. (Y/N): "
-    ).strip().lower()
-
-    if validateDel == "y":
-        print("Deleting...")
-        # Add deletion code here
-    else:
-        print("Deletion cancelled.")
-
 def map1_prog(location, progress, player):
     paragraphs = story.Story[story.map1_keys[location]]
 
@@ -791,9 +776,6 @@ def Menu():
 
         elif MenuChoice == "3":
             Instructions()
-
-        elif MenuChoice == "4":
-            DelSavFil()
 
         else:
             print("Invalid option, please pick a provided option.")
